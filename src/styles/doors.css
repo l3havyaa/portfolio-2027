@@ -1,0 +1,18 @@
+/* Doors between rooms: a label drawn at 400px per metre, laid over the door */
+.gate { position: absolute; left: 0; top: 0; transform-origin: 0 0; visibility: hidden; }
+.gate :is(p, h2) { margin: 0; padding: 0; }
+.gate button { font: inherit; color: inherit; cursor: pointer; }
+.gate { overflow: hidden; }
+.gate-panel { position: absolute; inset: 0; color: #e9dfca; }
+.gate h2 { position: absolute; left: 62px; top: 74px; font: 400 112px/0.98 'Archivo Black', sans-serif; letter-spacing: -0.04em; }
+.enter { position: absolute; left: 62px; right: 62px; top: 432px; height: 150px; border: 0; border-radius: 12px; background: var(--c-accent); color: #1d120a !important; font: 500 48px/1 var(--font-mono) !important; box-shadow: inset 0 -8px 0 rgba(90, 35, 5, 0.4), 6px 12px 18px rgba(0, 0, 0, 0.45); transition: transform 0.25s ease-out, background 0.25s ease-out; }
+.enter:hover { background: #ffa05f; }
+.enter:active { transform: translateY(5px); }
+.skip { position: absolute; left: 62px; right: 62px; top: 626px; font-size: 33px; line-height: 1.35; }
+.skip button { padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.skip button[aria-disabled] { cursor: not-allowed; }
+.skip small { display: block; margin-top: 6px; font-size: 29px; line-height: 1.25; opacity: 0.8; }
+.gate :focus-visible { outline: 8px solid #fff3e2; outline-offset: 6px; }
+
+.gate h2.is-long { font-size: 80px; }
+.gate-sub { position: absolute; left: 62px; top: 200px; font-size: 40px; color: #e9dfca; }

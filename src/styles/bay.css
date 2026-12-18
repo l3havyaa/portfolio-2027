@@ -1,0 +1,32 @@
+/* Engineering bay. Readout and tool plates are drawn at 400px per metre and laid over the 3D parts. */
+.bay { position: fixed; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.bay :is(p, h3, h4, ul, ol) { margin: 0; padding: 0; list-style: none; }
+.readout, .tool-head, .tool { position: absolute; left: 0; top: 0; transform-origin: 0 0; visibility: hidden; }
+
+/* Readout, on the right of the schematic screen */
+.readout { display: flex; flex-direction: column; padding: 46px 40px 40px 44px; color: #e3dccb; }
+.readout > :is(article, div) { flex: 1; }
+.stage-num { color: var(--c-accent); font-size: 24px; letter-spacing: 0.04em; }
+.stage-num span { margin-left: 14px; color: #8fa3a3; }
+.readout h3 { margin: 18px 0 22px; font: 400 64px/1 'Archivo Black', sans-serif; letter-spacing: -0.035em; text-wrap: balance; }
+.stage-text { font-size: 25px; line-height: 1.5; }
+.stage ul { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.stage li { padding: 6px 12px 5px; border: 2px solid rgba(227, 220, 203, 0.35); border-radius: 4px; font-size: 20px; }
+.readout-steps { display: flex; gap: 8px; margin-top: 18px; }
+.readout-steps li { flex: 1; padding-top: 10px; border-top: 5px solid rgba(227, 220, 203, 0.2); color: #6f7f80; font-size: 18px; transition: border-color 0.4s ease-out, color 0.4s ease-out; }
+.readout-steps li.is-on { border-color: var(--c-accent); color: #e3dccb; }
+
+/* Phones: a card at the foot of the screen */
+.readout.is-card { position: fixed; left: 12px; right: 12px; top: auto; bottom: 12px; padding: 18px 20px 16px; transform: none !important; background: rgba(13, 22, 25, 0.94); border-top: 2px solid var(--c-accent); border-radius: 4px; }
+.is-card .stage-num { font-size: 12px; }
+.is-card h3 { margin: 8px 0 8px; font-size: 26px; }
+.is-card .stage-text { font-size: 14px; line-height: 1.45; }
+.is-card .stage ul { gap: 6px; margin-top: 12px; }
+.is-card .stage li { padding: 3px 7px 2px; border-width: 1px; font-size: 11px; }
+.is-card .readout-steps { gap: 4px; margin-top: 12px; }
+.is-card .readout-steps li { padding-top: 5px; border-top-width: 3px; font-size: 10px; }
+
+/* Tool plates */
+.tool-head, .tool { display: flex; align-items: center; padding: 0 0 0 30px; font-size: 34px; white-space: nowrap; }
+.tool { color: #221e19; }
+.tool-head { color: #1d120a; font: 400 30px/1 'Archivo Black', sans-serif; letter-spacing: 0.02em; }

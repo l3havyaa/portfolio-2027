@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bhavya Chaurasia</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <canvas id="space" aria-hidden="true"></canvas>
+    <main>
+      <section class="hud" id="hud" aria-label="Introduction">
+        <div class="hud-tilt" id="hud-tilt"><div class="hud-text" id="hud-text"></div></div>
+        <div class="scroll-hint" id="scroll-hint" aria-hidden="true">
+          <span>SCROLL</span>
+          <svg viewBox="0 0 24 12" width="24" height="12"><path d="M2 2 L12 10 L22 2" /></svg>
+        </div>
+      </section>
+      <section class="crew" id="crew" aria-labelledby="crew-title">
+        <div class="board">
+          <h2 class="board-label" id="crew-title">JOURNEY</h2>
+        </div>
+        <div class="lamp" aria-hidden="true"></div>
+      </section>
+      <section class="bay" id="bay" aria-labelledby="bay-title">
+        <div class="gate">
+          <div class="gate-panel">
+            <h2 id="bay-title" class="is-long">ENGINEERING<br />BAY</h2>
+            <button class="enter" type="button">ENTER</button>
+            <div class="skip">
+              <p>Short on time? <button type="button">Jump to contact.</button></p>
+            </div>
+          </div>
+        </div>
+        <div class="readout">
+          <div class="readout-intro">
+            <p class="stage-num">PROCESS</p>
+            <h3>How I work</h3>
+            <p class="stage-text">Six stages, from first question to launch. Keep scrolling to run the engine.</p>
+          </div>
+          <ol class="readout-steps" aria-hidden="true"></ol>
+        </div>
+        <div class="toolboard">
+          <h3 class="visually-hidden">Tools I use</h3>
+        </div>
+      </section>
+      <section class="archive" id="archive" aria-labelledby="archive-title">
+        <div class="gate">
+          <div class="gate-panel">
+            <h2 id="archive-title">DATA<br />ARCHIVE</h2>
+            <button class="enter" type="button">ENTER ARCHIVE</button>
+          </div>
+        </div>
+        <p class="rack-head"><b>PROJECTS</b><span>Pull a cartridge to read it</span></p>
+        <ul class="rack"></ul>
+        <div class="reader" role="dialog" aria-modal="true" aria-label="Case study">
+          <p class="reader-idle">NO CARTRIDGE</p>
+          <div class="case" tabindex="-1" data-cursor="READ" data-lenis-prevent></div>
+          <button class="eject" type="button" data-cursor="EJECT">RETURN TO RACK</button>
+        </div>
+        <div class="cursor-tag" aria-hidden="true"></div>
+      </section>
+      <section class="lab" id="lab" aria-labelledby="lab-title">
+        <div class="gate">
+          <div class="gate-panel">
+            <h2 id="lab-title">LAB</h2>
+            <p class="gate-sub">Side projects</p>
+            <button class="enter" type="button">ENTER LAB</button>
+          </div>
+        </div>
+        <ul class="cells"></ul>
+        <div class="lab-note"></div>
+      </section>
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="sky" aria-hidden="true"></div>
+        <div class="way-back" aria-hidden="true"><button class="to-ship" type="button" tabindex="-1"><span>Back to the ship</span></button></div>
+        <div class="handset-grab" aria-hidden="true"></div>
+        <div class="handset-screen">
+          <h2 class="handset-title" id="contact-title">GET IN<br />TOUCH</h2>
+          <p class="handset-line" role="status">Press a key</p>
+        </div>
+        <nav class="handset-keys" aria-label="Contact links"></nav>
+        <div class="channel">
+          <button class="close" type="button">CLOSE</button>
+          <h3>Send a message</h3>
+          <p class="channel-hello"></p>
+          <p class="channel-free"></p>
+          <form novalidate>
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" autocomplete="name" required aria-describedby="err-name" />
+            <p class="err" id="err-name"></p>
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="err-email" />
+            <p class="err" id="err-email"></p>
+            <label for="f-message">Message</label>
+            <textarea id="f-message" name="message" required aria-describedby="err-message" data-lenis-prevent></textarea>
+            <p class="err" id="err-message"></p>
+            <div class="trap" aria-hidden="true"><input name="company" tabindex="-1" autocomplete="off" /></div>
+            <button class="send" type="submit">SEND</button>
+          </form>
+          <p class="channel-status" role="status"></p>
+        </div>
+        <div class="drift">
+          <p>Spin the handset, or drag the sky to look around.</p>
+          <button class="write" type="button" aria-expanded="false">WRITE TO ME</button>
+          <button class="to-ship" type="button">BACK TO THE SHIP</button>
+        </div>
+      </section>
+      <div id="track"></div>
+    </main>
+    <button class="map-open" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16 L8 7 L13 14 L17 5 L21 11" /><circle cx="3" cy="16" r="1.6" /><circle cx="8" cy="7" r="1.6" /><circle cx="13" cy="14" r="1.6" /><circle cx="17" cy="5" r="1.6" /><circle cx="21" cy="11" r="2.2" /></svg>
+      <span>MAP</span>
+    </button>
+    <dialog class="map" aria-labelledby="map-title">
+      <div class="map-frame">
+        <header><h2 id="map-title">STAR MAP</h2><p>Choose a room to fly there.</p><button class="map-close" type="button">CLOSE</button></header>
+        <div class="map-field">
+          <svg class="map-chart" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <ol class="map-rooms"></ol>
+        </div>
+      </div>
+    </dialog>
+    <div class="boot" id="boot" aria-hidden="true"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+/* Star map: a fixed button, and a chart of the ship's rooms */
+.map-open { position: fixed; right: clamp(14px, 2.4vw, 32px); top: clamp(14px, 2.4vw, 28px); z-index: 6; display: flex; align-items: center; gap: 9px; padding: 9px 13px 8px 11px; border: 1px solid rgba(232, 220, 198, 0.35); border-radius: 4px; background: rgba(10, 12, 13, 0.72); color: #e8dcc6; font: 500 13px/1 var(--font-mono); letter-spacing: 0.08em; cursor: pointer; transition: border-color 0.3s ease-out, color 0.3s ease-out; }
+.map-open svg { width: 22px; height: 22px; fill: currentColor; stroke: currentColor; stroke-width: 1; }
+.map-open svg path { fill: none; opacity: 0.6; }
+.map-open:hover { border-color: var(--c-accent); color: var(--c-accent); }
+.map-open:focus-visible, .map :focus-visible { outline: 3px solid var(--c-accent); outline-offset: 3px; }
+.is-locked .map-open { visibility: hidden; }
+
+.map { width: min(1100px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: 0; border: 0; border-top: 2px solid var(--c-accent); border-radius: 4px; background: #0b0e0f; color: #e8dcc6; font-family: var(--font-mono); }
+.map::backdrop { background: rgba(0, 0, 0, 0.7); }
+.map[open] { animation: map-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes map-in { from { opacity: 0; transform: translateY(12px); } }
+.map-frame { padding: clamp(18px, 3vw, 34px); }
+.map header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; }
+.map h2 { margin: 0; font: 400 clamp(26px, 3vw, 38px)/1 'Archivo Black', sans-serif; letter-spacing: -0.02em; }
+.map header p { margin: 0; flex: 1; font-size: 14px; opacity: 0.7; }
+.map-close { padding: 8px 12px; border: 1px solid rgba(232, 220, 198, 0.35); border-radius: 4px; background: none; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.map-close:hover { border-color: var(--c-accent); color: var(--c-accent); }
+
+/* The field: faint grid, the route line, and a star per room */
+.map-field { position: relative; aspect-ratio: 1000 / 600; margin-top: 22px; background: radial-gradient(circle at 70% 30%, rgba(255, 138, 61, 0.06), transparent 55%), repeating-linear-gradient(90deg, rgba(232, 220, 198, 0.04) 0 1px, transparent 1px 10%), repeating-linear-gradient(0deg, rgba(232, 220, 198, 0.04) 0 1px, transparent 1px 16.66%); border: 1px solid rgba(232, 220, 198, 0.12); }
+.map-chart { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.map-chart polyline { fill: none; stroke: rgba(232, 220, 198, 0.28); stroke-width: 1.2; stroke-dasharray: 6 7; vector-effect: non-scaling-stroke; }
+.map-chart circle { fill: #e8dcc6; }
+.map-chart circle.is-here { fill: var(--c-accent); filter: drop-shadow(0 0 6px rgba(255, 138, 61, 0.8)); }
+.map-rooms { margin: 0; padding: 0; list-style: none; }
+.map-rooms li { position: absolute; transform: translate(-14px, 14px); }
+.map-rooms button { display: grid; gap: 3px; padding: 6px 8px; border: 0; border-radius: 3px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background 0.25s ease-out, color 0.25s ease-out; }
+.map-rooms b { font-size: 15px; font-weight: 500; white-space: nowrap; }
+.map-rooms span { font-size: 12px; opacity: 0.65; }
+.map-rooms button:hover { background: rgba(255, 138, 61, 0.12); color: var(--c-accent); }
+.map-rooms button[aria-current='location'] b { color: var(--c-accent); }
+.map-rooms button[aria-current='location'] span::after { content: ' · you are here'; }
+.map-rooms li:last-child { transform: translate(calc(-100% + 14px), 14px); }
+.map-rooms li:last-child button { text-align: right; }
+
+/* Narrow screens: the chart becomes a list running down the screen */
+@media (max-width: 640px) {
+  .map header p { order: 3; flex-basis: 100%; }
+  .map-field { aspect-ratio: auto; background: none; border: 0; }
+  .map-chart { display: none; }
+  .map-rooms { display: grid; border-left: 1px dashed rgba(232, 220, 198, 0.3); margin-left: 6px; }
+  .map-rooms li, .map-rooms li:last-child { position: relative; left: auto !important; top: auto !important; transform: none; }
+  .map-rooms li::before { content: ''; position: absolute; left: -5px; top: 14px; width: 9px; height: 9px; border-radius: 50%; background: #e8dcc6; }
+  .map-rooms li:has([aria-current='location'])::before { background: var(--c-accent); box-shadow: 0 0 8px var(--c-accent); }
+  .map-rooms button, .map-rooms li:last-child button { width: 100%; padding: 8px 14px 10px; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .map[open] { animation: none; } }

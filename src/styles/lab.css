@@ -1,0 +1,19 @@
+/* Lab. Cell labels are drawn at 400px per metre and laid over the cells. */
+.lab { position: fixed; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.lab :is(p, h3, ul, dl, dd) { margin: 0; padding: 0; list-style: none; }
+.cell-label { position: absolute; left: 0; top: 0; transform-origin: 0 0; visibility: hidden; padding: 26px 28px; color: #e3dccb; }
+.cell-label p { display: flex; justify-content: space-between; gap: 12px; font-size: 20px; }
+.cell-label b { color: var(--c-accent); font-weight: 500; }
+.cell-label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0.75; }
+.cell-label h3 { margin-top: 18px; font: 400 34px/1.08 'Archivo Black', sans-serif; letter-spacing: -0.02em; text-wrap: balance; }
+
+/* Note for the cell in front of you */
+.lab-note { position: fixed; left: clamp(12px, 4vw, 56px); bottom: clamp(12px, 5vh, 56px); width: min(400px, calc(100vw - 24px)); visibility: hidden; padding: 22px 24px 20px; background: rgba(12, 16, 15, 0.94); border-top: 2px solid var(--c-accent); border-radius: 4px; color: #e8dcc6; font-size: 15px; line-height: 1.5; }
+.note-code { color: var(--c-accent); font-size: 13px; }
+.note h3 { margin: 6px 0 10px; font: 400 26px/1.05 'Archivo Black', sans-serif; letter-spacing: -0.02em; }
+.note dl { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 14px 0; padding-top: 12px; border-top: 1px solid rgba(232, 220, 198, 0.2); }
+.note dt { font-size: 12px; opacity: 0.65; }
+.note a { color: var(--c-accent); text-underline-offset: 4px; }
+.note-link { font-size: 13px; opacity: 0.7; }
+.lab :focus-visible { outline: 3px solid var(--c-accent); outline-offset: 4px; }
+@media (max-width: 700px) { .lab-note { padding: 16px 18px 14px; font-size: 14px; } .note h3 { font-size: 22px; } }

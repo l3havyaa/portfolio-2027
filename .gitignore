@@ -1,0 +1,11 @@
+node_modules
+dist
+.DS_Store
+.env
+# Reference videos are look references only, never shipped
+assets/reference/*.mp4
+
+reference/
+
+# Old files waiting to be removed
+_to_delete/

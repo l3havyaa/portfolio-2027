@@ -1,0 +1,7 @@
+:root {
+  --c-space: #000;
+  --c-hud: #d7ecf5;
+  --c-accent: #ff8a3d;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --hud-size: clamp(15px, 1.6vw, 24px);
+}
